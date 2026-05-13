@@ -1,0 +1,3 @@
+## 2026-05-12 - Optimized Array Cloning in Allocation Loop
+**Learning:** In the retry allocation algorithm (`prepareAttemptData`), deep cloning arrays of objects using `JSON.parse(JSON.stringify())` is a significant performance bottleneck.
+**Action:** Replace `JSON.parse(JSON.stringify())` with `Array.prototype.map()` and object spread syntax (`{...obj}`). This merges cloning and initialization into a single pass and is approximately 10x faster for shallow object arrays. This is safe here because nested mutable state (`assignedToBuses`, `assignedParts`) is explicitly re-initialized as new arrays during the map operation.
