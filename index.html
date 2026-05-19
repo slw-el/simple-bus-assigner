@@ -204,10 +204,17 @@
         const MAX_RETRIES = 10; // Konstante für maximale Wiederholungsversuche
 
         // --- Nachrichtenanzeige Funktionen (unverändert) ---
-        function showMessage(message, type = 'info') { /* ... */
+        function showMessage(message, type = 'info') {
             const messageArea = document.getElementById('messageArea'); const messageText = document.getElementById('messageText');
             if (!messageArea || !messageText) return;
-            messageText.innerHTML = message.replace(/\n/g, '<br>'); // Ersetze Newlines mit <br> für HTML
+            messageText.textContent = '';
+            const lines = message.split('\n');
+            lines.forEach((line, index) => {
+                messageText.appendChild(document.createTextNode(line));
+                if (index < lines.length - 1) {
+                    messageText.appendChild(document.createElement('br'));
+                }
+            });
             messageArea.className = 'message-' + type;
             messageArea.style.display = 'block';
             messageArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -217,11 +224,95 @@
         }
 
         // --- Eingabe- und Hilfsfunktionen (unverändert) ---
-        function addGruppeInput(name = '', size = '') { /* ... */
-             gruppenIdCounter++; const container = document.getElementById('gruppenContainer'); const div = document.createElement('div'); div.id = `gruppe-${gruppenIdCounter}`; div.classList.add('input-row', 'bg-gray-100'); div.innerHTML = `<label for="gruppeName-${gruppenIdCounter}" class="text-gray-700">Name:</label><input type="text" id="gruppeName-${gruppenIdCounter}" value="${name}" placeholder="Gruppenname" class="gruppeNameInput border-gray-300 focus:border-indigo-500 focus:ring-indigo-500"><label for="gruppeSize-${gruppenIdCounter}" class="text-gray-700">Teiln.:</label><input type="number" id="gruppeSize-${gruppenIdCounter}" value="${size}" placeholder="Anz." class="gruppeSizeInput border-gray-300 focus:border-indigo-500 focus:ring-indigo-500" min="1"><span class="remove-btn text-red-500 hover:text-red-600" onclick="removeElement('gruppe-${gruppenIdCounter}')" title="Gruppe entfernen">X</span>`; container.appendChild(div);
+        function addGruppeInput(name = '', size = '') {
+            gruppenIdCounter++;
+            const container = document.getElementById('gruppenContainer');
+            const div = document.createElement('div');
+            div.id = `gruppe-${gruppenIdCounter}`;
+            div.classList.add('input-row', 'bg-gray-100');
+
+            const labelName = document.createElement('label');
+            labelName.setAttribute('for', `gruppeName-${gruppenIdCounter}`);
+            labelName.className = 'text-gray-700';
+            labelName.textContent = 'Name:';
+
+            const inputName = document.createElement('input');
+            inputName.type = 'text';
+            inputName.id = `gruppeName-${gruppenIdCounter}`;
+            inputName.value = name;
+            inputName.placeholder = 'Gruppenname';
+            inputName.className = 'gruppeNameInput border-gray-300 focus:border-indigo-500 focus:ring-indigo-500';
+
+            const labelSize = document.createElement('label');
+            labelSize.setAttribute('for', `gruppeSize-${gruppenIdCounter}`);
+            labelSize.className = 'text-gray-700';
+            labelSize.textContent = 'Teiln.:';
+
+            const inputSize = document.createElement('input');
+            inputSize.type = 'number';
+            inputSize.id = `gruppeSize-${gruppenIdCounter}`;
+            inputSize.value = size;
+            inputSize.placeholder = 'Anz.';
+            inputSize.className = 'gruppeSizeInput border-gray-300 focus:border-indigo-500 focus:ring-indigo-500';
+            inputSize.min = '1';
+
+            const removeBtn = document.createElement('span');
+            removeBtn.className = 'remove-btn text-red-500 hover:text-red-600';
+            removeBtn.onclick = () => removeElement(`gruppe-${gruppenIdCounter}`);
+            removeBtn.title = 'Gruppe entfernen';
+            removeBtn.textContent = 'X';
+
+            div.appendChild(labelName);
+            div.appendChild(inputName);
+            div.appendChild(labelSize);
+            div.appendChild(inputSize);
+            div.appendChild(removeBtn);
+            container.appendChild(div);
         }
-        function addBusInput(name = '', capacity = '') { /* ... */
-             busIdCounter++; const container = document.getElementById('busContainer'); const div = document.createElement('div'); div.id = `bus-${busIdCounter}`; div.classList.add('input-row', 'bg-gray-100'); div.innerHTML = `<label for="busName-${busIdCounter}" class="text-gray-700">Kennz.:</label><input type="text" id="busName-${busIdCounter}" value="${name}" placeholder="Bus Kennzeichnung" class="busNameInput border-gray-300 focus:border-indigo-500 focus:ring-indigo-500"><label for="busCapacity-${busIdCounter}" class="text-gray-700">Plätze:</label><input type="number" id="busCapacity-${busIdCounter}" value="${capacity}" placeholder="Kap." class="busCapacityInput border-gray-300 focus:border-indigo-500 focus:ring-indigo-500" min="1"><span class="remove-btn text-red-500 hover:text-red-600" onclick="removeElement('bus-${busIdCounter}')" title="Bus entfernen">X</span>`; container.appendChild(div);
+        function addBusInput(name = '', capacity = '') {
+            busIdCounter++;
+            const container = document.getElementById('busContainer');
+            const div = document.createElement('div');
+            div.id = `bus-${busIdCounter}`;
+            div.classList.add('input-row', 'bg-gray-100');
+
+            const labelName = document.createElement('label');
+            labelName.setAttribute('for', `busName-${busIdCounter}`);
+            labelName.className = 'text-gray-700';
+            labelName.textContent = 'Kennz.:';
+
+            const inputName = document.createElement('input');
+            inputName.type = 'text';
+            inputName.id = `busName-${busIdCounter}`;
+            inputName.value = name;
+            inputName.placeholder = 'Bus Kennzeichnung';
+            inputName.className = 'busNameInput border-gray-300 focus:border-indigo-500 focus:ring-indigo-500';
+
+            const labelCapacity = document.createElement('label');
+            labelCapacity.setAttribute('for', `busCapacity-${busIdCounter}`);
+            labelCapacity.className = 'text-gray-700';
+            labelCapacity.textContent = 'Plätze:';
+
+            const inputCapacity = document.createElement('input');
+            inputCapacity.type = 'number';
+            inputCapacity.id = `busCapacity-${busIdCounter}`;
+            inputCapacity.value = capacity;
+            inputCapacity.placeholder = 'Kap.';
+            inputCapacity.className = 'busCapacityInput border-gray-300 focus:border-indigo-500 focus:ring-indigo-500';
+            inputCapacity.min = '1';
+
+            const removeBtn = document.createElement('span');
+            removeBtn.className = 'remove-btn text-red-500 hover:text-red-600';
+            removeBtn.onclick = () => removeElement(`bus-${busIdCounter}`);
+            removeBtn.title = 'Bus entfernen';
+            removeBtn.textContent = 'X';
+
+            div.appendChild(labelName);
+            div.appendChild(inputName);
+            div.appendChild(labelCapacity);
+            div.appendChild(inputCapacity);
+            div.appendChild(removeBtn);
+            container.appendChild(div);
         }
         function removeElement(elementId) { /* ... */
              const element = document.getElementById(elementId); if (element) { element.remove(); hideMessage(); }
@@ -390,10 +481,20 @@
 
             // 2. Gesamtzahlen berechnen & Zusammenfassung anzeigen
             let gesamtTeilnehmer = originalGruppen.reduce((sum, g) => sum + g.size, 0); let gesamtPlaetze = originalBusse.reduce((sum, b) => sum + b.capacity, 0); let effektiveGesamtPlaetze = originalBusse.reduce((sum, b) => sum + Math.max(0, b.capacity - buffer), 0);
-            const summaryDiv = document.createElement('div'); let summaryMessage = `<p>Gesamte Teilnehmerzahl: <strong>${gesamtTeilnehmer}</strong></p><p>Gesamte Busplätze: <strong>${gesamtPlaetze}</strong></p><p>Freizuhaltender Puffer pro Bus: <strong>${buffer}</strong></p><p>Effektiv verfügbare Plätze (nach Puffer): <strong>${effektiveGesamtPlaetze}</strong></p>`;
+            const summaryDiv = document.createElement('div');
             let isOk = effektiveGesamtPlaetze >= gesamtTeilnehmer; const summaryBaseClass = 'summary-box'; const summaryOkClass = 'summary-ok'; const summaryWarnClass = 'summary-warning';
-            if (isOk) { summaryDiv.className = `${summaryBaseClass} ${summaryOkClass}`; summaryMessage += `<p><strong>Genügend effektive Plätze vorhanden.</strong></p>`; } else { summaryDiv.className = `${summaryBaseClass} ${summaryWarnClass}`; summaryMessage += `<p><strong>Warnung: ${gesamtTeilnehmer - effektiveGesamtPlaetze} Plätze fehlen (nach Abzug des Puffers)!</strong></p>`; }
-            summaryDiv.innerHTML = summaryMessage; zusammenfassungContainer.appendChild(summaryDiv);
+            summaryDiv.className = isOk ? `${summaryBaseClass} ${summaryOkClass}` : `${summaryBaseClass} ${summaryWarnClass}`;
+
+            const p1 = document.createElement('p'); p1.textContent = 'Gesamte Teilnehmerzahl: '; const s1 = document.createElement('strong'); s1.textContent = gesamtTeilnehmer; p1.appendChild(s1);
+            const p2 = document.createElement('p'); p2.textContent = 'Gesamte Busplätze: '; const s2 = document.createElement('strong'); s2.textContent = gesamtPlaetze; p2.appendChild(s2);
+            const p3 = document.createElement('p'); p3.textContent = 'Freizuhaltender Puffer pro Bus: '; const s3 = document.createElement('strong'); s3.textContent = buffer; p3.appendChild(s3);
+            const p4 = document.createElement('p'); p4.textContent = 'Effektiv verfügbare Plätze (nach Puffer): '; const s4 = document.createElement('strong'); s4.textContent = effektiveGesamtPlaetze; p4.appendChild(s4);
+            const p5 = document.createElement('p'); const s5 = document.createElement('strong');
+            if (isOk) { s5.textContent = 'Genügend effektive Plätze vorhanden.'; } else { s5.textContent = `Warnung: ${gesamtTeilnehmer - effektiveGesamtPlaetze} Plätze fehlen (nach Abzug des Puffers)!`; }
+            p5.appendChild(s5);
+
+            summaryDiv.appendChild(p1); summaryDiv.appendChild(p2); summaryDiv.appendChild(p3); summaryDiv.appendChild(p4); summaryDiv.appendChild(p5);
+            zusammenfassungContainer.appendChild(summaryDiv);
             window.latestSummaryData = { gesamtTeilnehmer, gesamtPlaetze, buffer, effektiveGesamtPlaetze, isOk };
 
             // --- Zuteilungsversuche ---
@@ -441,15 +542,54 @@
         }
 
         // --- Funktion zur Anzeige der Ergebnisse (unverändert, nutzt sortierte Daten) ---
-        function displayResultsWithSplitting(busse, alleGruppen) { /* ... */
+        function displayResultsWithSplitting(busse, alleGruppen) {
             const outputContainer = document.getElementById('ergebnisOutput'); const aufgeteiltDetailsContainer = document.getElementById('aufgeteiltDetailsOutput'); const nichtZugeordnetContainer = document.getElementById('nichtZugeordnetOutput'); const erfolgContainer = document.getElementById('erfolgMeldungOutput');
-            outputContainer.innerHTML = ''; aufgeteiltDetailsContainer.innerHTML = ''; nichtZugeordnetContainer.innerHTML = ''; erfolgContainer.innerHTML = '';
-            busse.forEach(bus => { const busDiv = document.createElement('div'); busDiv.classList.add('result-box'); let gruppenListeHtml = '<ul>'; if (bus.assignedParts.length > 0) { bus.assignedParts.forEach(part => { if (part.assignedSize === part.groupSize) { gruppenListeHtml += `<li>${part.groupName} (${part.assignedSize} P.)</li>`; } else { gruppenListeHtml += `<li class="split-part">${part.groupName} (Teil: ${part.assignedSize} / ${part.groupSize} P.)</li>`; } }); } else { gruppenListeHtml += '<li>Keine Gruppen zugewiesen</li>'; } gruppenListeHtml += '</ul>'; busDiv.innerHTML = `<h4>${bus.name}</h4>${gruppenListeHtml}<p>Belegt: ${bus.currentLoad} / ${bus.capacity}</p><p>Frei: ${bus.capacity - bus.currentLoad}</p>`; outputContainer.appendChild(busDiv); });
+            outputContainer.textContent = ''; aufgeteiltDetailsContainer.textContent = ''; nichtZugeordnetContainer.textContent = ''; erfolgContainer.textContent = '';
+            busse.forEach(bus => {
+                const busDiv = document.createElement('div'); busDiv.classList.add('result-box');
+                const h4 = document.createElement('h4'); h4.textContent = bus.name; busDiv.appendChild(h4);
+                const ul = document.createElement('ul');
+                if (bus.assignedParts.length > 0) {
+                    bus.assignedParts.forEach(part => {
+                        const li = document.createElement('li');
+                        if (part.assignedSize === part.groupSize) { li.textContent = `${part.groupName} (${part.assignedSize} P.)`; }
+                        else { li.classList.add('split-part'); li.textContent = `${part.groupName} (Teil: ${part.assignedSize} / ${part.groupSize} P.)`; }
+                        ul.appendChild(li);
+                    });
+                } else { const li = document.createElement('li'); li.textContent = 'Keine Gruppen zugewiesen'; ul.appendChild(li); }
+                busDiv.appendChild(ul);
+                const pLoad = document.createElement('p'); pLoad.textContent = `Belegt: ${bus.currentLoad} / ${bus.capacity}`; busDiv.appendChild(pLoad);
+                const pFree = document.createElement('p'); pFree.textContent = `Frei: ${bus.capacity - bus.currentLoad}`; busDiv.appendChild(pFree);
+                outputContainer.appendChild(busDiv);
+            });
             const splitGroupsDetails = {}; alleGruppen.filter(g => g.isSplit).forEach(gruppe => { if (!splitGroupsDetails[gruppe.name]) { splitGroupsDetails[gruppe.name] = { totalSize: gruppe.size, parts: [] }; } }); busse.forEach(bus => { bus.assignedParts.forEach(part => { if (part.assignedSize < part.groupSize && splitGroupsDetails[part.groupName]) { splitGroupsDetails[part.groupName].parts.push({ busName: bus.name, assignedSize: part.assignedSize }); } }); });
-            if (Object.keys(splitGroupsDetails).length > 0) { const detailsDiv = document.createElement('div'); detailsDiv.classList.add('result-box', 'split-details-box', 'md:col-span-2', 'lg:col-span-3'); let detailsHtml = '<h4>Aufgeteilte Gruppen (Details)</h4><ul>'; for (const groupName in splitGroupsDetails) { const details = splitGroupsDetails[groupName]; let assignedTotal = 0; detailsHtml += `<li><strong>${groupName} (Gesamt: ${details.totalSize} P.)</strong><ul>`; details.parts.forEach(p => { detailsHtml += `<li>${p.assignedSize} P. in ${p.busName}</li>`; assignedTotal += p.assignedSize; }); const currentGroupState = alleGruppen.find(g => g.name === groupName); const remaining = currentGroupState ? currentGroupState.remainingSize : (details.totalSize - assignedTotal); if (remaining > 0) { detailsHtml += `<li style="color: #B91C1C; font-weight: bold;">${remaining} P. nicht zugewiesen</li>`; } detailsHtml += '</ul></li>'; } detailsHtml += '</ul>'; detailsDiv.innerHTML = detailsHtml; aufgeteiltDetailsContainer.appendChild(detailsDiv); }
+            if (Object.keys(splitGroupsDetails).length > 0) {
+                const detailsDiv = document.createElement('div'); detailsDiv.classList.add('result-box', 'split-details-box', 'md:col-span-2', 'lg:col-span-3');
+                const h4 = document.createElement('h4'); h4.textContent = 'Aufgeteilte Gruppen (Details)'; detailsDiv.appendChild(h4);
+                const ulOuter = document.createElement('ul');
+                for (const groupName in splitGroupsDetails) {
+                    const details = splitGroupsDetails[groupName]; let assignedTotal = 0;
+                    const liOuter = document.createElement('li');
+                    const strong = document.createElement('strong'); strong.textContent = `${groupName} (Gesamt: ${details.totalSize} P.)`; liOuter.appendChild(strong);
+                    const ulInner = document.createElement('ul');
+                    details.parts.forEach(p => { const liInner = document.createElement('li'); liInner.textContent = `${p.assignedSize} P. in ${p.busName}`; ulInner.appendChild(liInner); assignedTotal += p.assignedSize; });
+                    const currentGroupState = alleGruppen.find(g => g.name === groupName); const remaining = currentGroupState ? currentGroupState.remainingSize : (details.totalSize - assignedTotal);
+                    if (remaining > 0) { const liRem = document.createElement('li'); liRem.style.color = '#B91C1C'; liRem.style.fontWeight = 'bold'; liRem.textContent = `${remaining} P. nicht zugewiesen`; ulInner.appendChild(liRem); }
+                    liOuter.appendChild(ulInner); ulOuter.appendChild(liOuter);
+                }
+                detailsDiv.appendChild(ulOuter); aufgeteiltDetailsContainer.appendChild(detailsDiv);
+            }
             const totalUnassigned = alleGruppen.reduce((sum, g) => sum + g.remainingSize, 0); const unassignedList = alleGruppen.filter(g => g.remainingSize > 0);
-            if (totalUnassigned > 0) { const unassignedDiv = document.createElement('div'); unassignedDiv.classList.add('result-box', 'unassigned-box', 'md:col-span-2', 'lg:col-span-3'); let unassignedListHtml = '<ul>'; unassignedList.forEach(g => { unassignedListHtml += `<li>${g.name} (${g.remainingSize} P. nicht zugewiesen)</li>`; }); unassignedListHtml += '</ul>'; unassignedDiv.innerHTML = `<h4>Nicht zugewiesene Plätze (${totalUnassigned} Gesamt)</h4>${unassignedListHtml}<p>Für diese Gruppen/Teilnehmer konnten keine freien Plätze mehr gefunden werden.</p>`; nichtZugeordnetContainer.appendChild(unassignedDiv); }
-             if (totalUnassigned === 0 && alleGruppen.length > 0 && document.querySelector('.message-success')) { const successDiv = document.createElement('div'); successDiv.classList.add('p-4', 'bg-green-100', 'text-green-800', 'rounded-lg', 'md:col-span-2', 'lg:col-span-3', 'text-center', 'font-medium'); successDiv.textContent = 'Alle Gruppen vollständig zugewiesen!'; erfolgContainer.appendChild(successDiv); }
+            if (totalUnassigned > 0) {
+                const unassignedDiv = document.createElement('div'); unassignedDiv.classList.add('result-box', 'unassigned-box', 'md:col-span-2', 'lg:col-span-3');
+                const h4 = document.createElement('h4'); h4.textContent = `Nicht zugewiesene Plätze (${totalUnassigned} Gesamt)`; unassignedDiv.appendChild(h4);
+                const ul = document.createElement('ul');
+                unassignedList.forEach(g => { const li = document.createElement('li'); li.textContent = `${g.name} (${g.remainingSize} P. nicht zugewiesen)`; ul.appendChild(li); });
+                unassignedDiv.appendChild(ul);
+                const p = document.createElement('p'); p.textContent = 'Für diese Gruppen/Teilnehmer konnten keine freien Plätze mehr gefunden werden.'; unassignedDiv.appendChild(p);
+                nichtZugeordnetContainer.appendChild(unassignedDiv);
+            }
+            if (totalUnassigned === 0 && alleGruppen.length > 0 && document.querySelector('.message-success')) { const successDiv = document.createElement('div'); successDiv.classList.add('p-4', 'bg-green-100', 'text-green-800', 'rounded-lg', 'md:col-span-2', 'lg:col-span-3', 'text-center', 'font-medium'); successDiv.textContent = 'Alle Gruppen vollständig zugewiesen!'; erfolgContainer.appendChild(successDiv); }
         }
 
         // --- Funktionen für manuelle Anpassung (unverändert, nutzt sortierte Daten) ---
